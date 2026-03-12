@@ -1,0 +1,34 @@
+{
+  "messages": [],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Site web JVJ",
+      "description": "Développement site groupe chrétien HTML/CSS/JS",
+      "tech": "HTML, CSS, JavaScript",
+      "github": "https://github.com/johnpembi-lgtm"
+    },
+    {
+      "id": 2,
+      "title": "Lab Kali Linux",
+      "description": "Tests sécurité, SQLi, analyse réseau",
+      "tech": "Kali Linux, Wireshark",
+      "github": "https://github.com/johnpembi-lgtm"
+    },
+    {
+      "id": 3,
+      "title": "Scanner Ports Python",
+      "description": "Scan ports réseau basique",
+      "tech": "Python",
+      "github": "https://github.com/johnpembi-lgtm"
+    }
+  ],
+  "comments": [],
+  "stats": {
+    "visits": 0,
+    "projectsViews": {}
+  },
+  "admin": {
+    "password": "admin123"
+  }
+}

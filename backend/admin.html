@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Portfolio</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Espace Admin</h1>
+        
+        <div id="login-form">
+            <input type="password" id="admin-pass" placeholder="Mot de passe">
+            <button onclick="login()">Connexion</button>
+        </div>
+        
+        <div id="admin-panel" style="display:none;">
+            <h2>Ajouter Projet</h2>
+            <form id="add-project">
+                <input type="text" id="proj-title" placeholder="Titre">
+                <textarea id="proj-desc" placeholder="Description"></textarea>
+                <input type="text" id="proj-tech" placeholder="Technos">
+                <input type="text" id="proj-github" placeholder="GitHub URL">
+                <button type="submit">Ajouter</button>
+            </form>
+            
+            <h2>Stats</h2>
+            <div id="stats"></div>
+            
+            <h2>Messages</h2>
+            <div id="messages-list"></div>
+        </div>
+    </div>
+    
+    <script>
+        let token = '';
+        
+        async function login() {
+            const pass = document.getElementById('admin-pass').value;
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({password: pass})
+            });
+            const data = await res.json();
+            if (data.token) {
+                token = data.token;
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                loadStats();
+                loadMessages();
+            } else {
+                alert('Mauvais mot de passe');
+            }
+        }
+        
+        document.getElementById('add-project').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = {
+                title: document.getElementById('proj-title').value,
+                description: document.getElementById('proj-desc').value,
+                tech: document.getElementById('proj-tech').value,
+                github: document.getElementById('proj-github').value
+            };
+            await fetch('/api/projects', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(formData)
+            });
+            alert('Projet ajouté !');
+            e.target.reset();
+        });
+        
+        async function loadStats() {
+            const res = await fetch('/api/stats');
+            const stats = await res.json();
+            document.getElementById('stats').innerHTML = `
+                <p>Visites: ${stats.visits}</p>
+            `;
+        }
+        
+        async function loadMessages() {
+            const res = await fetch('/api/messages');
+            const messages = await res.json();
+            document.getElementById('messages-list').innerHTML = messages.map(m => 
+                `<div>${m.name || 'Anon'}: ${m.message}</div>`
+            ).join('');
+        }
+    </script>
+</body>
+</html>
+

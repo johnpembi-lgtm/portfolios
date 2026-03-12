@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEMBI Jean François Marie Judicael - Portfolio Cybersécurité</title>
+    <meta name="description" content="Étudiant IT Collège Paris Casablanca. Cybersécurité, pentest, dev web. Email judio@gmail.com, WhatsApp 06 06 78 04 17.">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+    <button id="theme-toggle" aria-label="Toggle thème">
+        <span class="sun"></span>
+        <span class="moon"></span>
+    </button>
+
+    <!-- Stats indicator -->
+    <div id="stats-indicator">Chargement stats...</div>
+
+    <section id="hero">
+        <div class="hero-content">
+            <img src="assets/photo.jpeg" alt="PEMBI Jean François Marie Judicael" class="hero-photo">
+            <h1><span id="typed-text"></span></h1>
+            <p>Ambitieux • Rigoureux • Désireux de progression<br>Étudiant IT 1ère année <strong>Collège de Paris Campus Casablanca</strong><br>Passion <span class="highlight">cybersécurité</span>, réseaux, hacking éthique</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary">Projets MySQL</a>
+                <a href="#contact" class="btn secondary">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>À Propos</h2>
+        <div class="about-content">
+            <div class="profile-img">
+                <img src="assets/photo.jpeg" alt="Photo PEMBI">
+            </div>
+            <div class="bio">
+                <p><strong>PEMBI Jean François Marie Judicael</strong></p>
+                <p>Étudiant <strong>1ère année IT</strong> au Collège de Paris Campus Casablanca.</p>
+                <p><strong>Personnalité</strong> : Ambitieux, rigoureux, désireux de progression continue en cybersécurité.</p>
+                <p>Compétences : Réseaux (OSI/TCP-IP), prog (C/JS/Python/PHP), web (HTML/CSS/MySQL), Linux.</p>
+                <p><strong>Contact</strong> : <a href="mailto:judio@gmail.com">judio@gmail.com</a> | WhatsApp <a href="https://wa.me/212606780417">06 06 78 04 17</a> | <strong>Casablanca</strong></p>
+                <p>GitHub : <a href="https://github.com/johnpembi-lgtm" target="_blank">johnpembi-lgtm</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="container">
+        <h2>Compétences</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Réseaux</h3>
+                <ul>
+                    <li>OSI/TCP-IP</li>
+                    <li>Switch/Routeur</li>
+                    <li>Wireshark</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Dev</h3>
+                <ul>
+                    <li>C, Python, JS</li>
+                    <li>PHP, HTML/CSS</li>
+                    <li>MySQL</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Cyber</h3>
+                <ul>
+                    <li>Linux/Ubuntu</li>
+                    <li>SQLi, XSS</li>
+                    <li>Kali Linux</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container">
+        <h2>Projets (MySQL DB)</h2>
+        <div class="projects-grid" id="projects-grid">
+            <p>Chargement projets DB...</p>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact</h2>
+        <form id="contact-form">
+            <input type="text" placeholder="Nom" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" rows="5" required></textarea>
+            <button type="submit" class="btn primary">Envoyer (MySQL)</button>
+        </form>
+        <div class="social-links">
+            <a href="mailto:judio@gmail.com" class="social-icon">📧</a>
+            <a href="https://wa.me/212606780417" class="social-icon">📱</a>
+            <a href="https://github.com/johnpembi-lgtm" class="social-icon">💻</a>
+        </div>
+        <div id="comments-section">
+            <h3>Commentaires DB</h3>
+            <div id="comments-list"></div>
+            <form id="comment-form">
+                <input type="text" id="comment-name" placeholder="Nom">
+                <textarea id="comment-text" placeholder="Commentaire"></textarea>
+                <button type="submit">Poster</button>
+            </form>
+        </div>
+        <p class="admin-link"><a href="admin.php">Admin MySQL</a> (admin123)</p>
+    </section>
+
+    <footer>
+        <p>&amp;copy; 2024 PEMBI Jean François Marie Judicael | Casablanca | XAMPP MySQL</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
